@@ -1,7 +1,7 @@
 local bullet, super = Class(WorldBullet)
 
 function bullet:init(x, y)
-    super:init(self, x, y, "bullets/spear/spear")
+    super.init(self, x, y, "bullets/spear/spear")
     self.layer = Game.world.map.object_layer
     self.timer = Timer()
     self:addChild(self.timer)
@@ -43,7 +43,7 @@ function bullet:update()
 end
 
 function bullet:draw()
-    super:draw(self)
+    super.draw(self)
 
     if DEBUG_RENDER and self.collider then
         if self.collidable then
