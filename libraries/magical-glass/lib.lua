@@ -2941,7 +2941,7 @@ function lib:registerDebugOptions(debug)
     for id, item_data in pairs(Registry.items) do
         local item = item_data()
         if item.id ~= "ut_items/invalid" then
-            debug:registerOption("give_item", item.name + (item.light and " (Light Item)" or ""), item.description, function ()
+            debug:registerOption("give_item", item.name .. (item.light and " (Light Item)" or ""), item.description, function ()
                 Game.inventory:tryGiveItem(item_data())
             end)
         end

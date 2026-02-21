@@ -1,7 +1,7 @@
 local Dummy, super = Class(LightEnemyBattler)
 
 function Dummy:init()
-    super:init(self)
+    super.init(self)
 
     -- Enemy name
     self.name = "Dummy Bomb"
