@@ -220,9 +220,19 @@ function VentLauncher:jump(chara)
             chara:jumpTo((self.x+self.width/2), (self.y+self.height/2) + (self.direction == "up" and -self.distance+7 or self.distance+5), 20, 0.75, not legacy and "jump_ball" or nil, not legacy and "landed" or nil)
         end
     end
-
+    Game.world.map.timer:after(0.75, function()
+        chara.collidable = false
+        local old_dt, old_dtmult = DT, DTMULT
+        DT, DTMULT = 0, 0
+        Game.world.map.timer.active = false
+        Game.world:update()
+        Game.world.map.timer.active = true
+        DT, DTMULT = old_dt, old_dtmult
+        chara.collidable = true
+    end)
     -- If in legacy mode, spin the character around clockwise
     if legacy then
+        local chara = chara.sprite
         self.timer:after(3/30, function ()
             self.timer:everyInstant(0.75/4, function ()
                 if chara.facing ==     "down" then chara:setFacing("left")
